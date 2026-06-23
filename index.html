@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía del API Server de Hermes — Plantilla Pública</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --bg-2: #16161a;
+      --panel: #1c1c22;
+      --panel-hover: #22222a;
+      --text: #e7e7eb;
+      --text-muted: #9b9ba7;
+      --accent: #a38fff;
+      --accent-2: #ff5ebc;
+      --code-bg: #121217;
+      --border: #2a2a33;
+      --warning: #ffcc00;
+      --danger: #ff4d6d;
+      --success: #4ade80;
+      --radius: 14px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 56px 24px 40px;
+      background: radial-gradient(circle at 50% 0%, rgba(163,143,255,0.12), transparent 60%);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .hero .meta {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .badge {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: var(--mono);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 48px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 32px 0 14px;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 24px 0 10px;
+      color: var(--text);
+    }
+
+    p { margin: 0 0 14px; }
+
+    ul, ol {
+      margin: 0 0 18px 20px;
+      padding: 0;
+    }
+
+    li { margin-bottom: 8px; }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* Callouts */
+    .callout {
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border-left: 4px solid;
+      margin: 22px 0;
+      background: var(--panel);
+    }
+
+    .callout.info { border-color: var(--accent); }
+    .callout.warning { border-color: var(--warning); }
+    .callout.danger { border-color: var(--danger); }
+    .callout.success { border-color: var(--success); }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.93rem;
+      background: var(--panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-2);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:hover td { background: var(--panel-hover); }
+
+    code {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      word-break: break-word;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-x: auto;
+      margin: 18px 0;
+    }
+
+    pre code {
+      background: transparent;
+      color: var(--text);
+      padding: 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      margin-top: 18px;
+    }
+
+    .code-header + pre {
+      margin-top: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 0;
+    }
+
+    /* Steps */
+    .step {
+      display: flex;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .step-content { flex: 1; }
+
+    /* Method badges */
+    .method {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .method.get { background: rgba(74, 222, 128, 0.15); color: var(--success); }
+    .method.post { background: rgba(163, 143, 255, 0.15); color: var(--accent); }
+    .method.patch { background: rgba(255, 204, 0, 0.15); color: var(--warning); }
+    .method.delete { background: rgba(255, 77, 109, 0.15); color: var(--danger); }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a47; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .hero { background: none; }
+      .callout { border: 1px solid #ccc; }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .container { padding: 20px 16px; }
+      table { font-size: 0.85rem; }
+      th, td { padding: 9px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🚀 API Server de Hermes</h1>
+  <p>Guía operativa completa para conectar landing pages, webhooks, n8n, scripts Python y cualquier cliente externo a tu agente Hermes Agent.</p>
+  <div class="meta">
+    <span class="badge">http://localhost:PUERTO</span>
+    <span class="badge">tu-modelo</span>
+    <span class="badge">perfil: default</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <section>
+    <h2>🧠 ¿Qué es el API Server?</h2>
+    <p>El <strong>API Server</strong> es un adaptador de plataforma de Hermes Agent que expone un servidor HTTP compatible con la API de OpenAI. Permite que cualquier cliente externo converse con tu agente sin depender de Telegram ni del contexto de memoria del asistente principal.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>OpenAI-compatible</h4>
+        <p>Soporta <code>/v1/chat/completions</code> y <code>/v1/responses</code> con streaming.</p>
+      </div>
+      <div class="card">
+        <h4>Sesiones nativas</h4>
+        <p>Crea, bifurca y continúa conversaciones persistentes vía <code>/api/sessions</code>.</p>
+      </div>
+      <div class="card">
+        <h4>Ejecución de herramientas</h4>
+        <p>Las tools se ejecutan en el mismo host del gateway, no en el cliente.</p>
+      </div>
+      <div class="card">
+        <h4>Runs estructurados</h4>
+        <p>Endpoints <code>/v1/runs</code> con eventos SSE para flujos largos o que requieren aprobación.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚙️ Configuración en el VPS</h2>
+
+    <div class="callout info">
+      <div class="callout-title">📁 Archivos relevantes</div>
+      <p><code>~/.hermes/config.yaml</code> define el puerto y si está habilitado. <code>~/.hermes/.env</code> contiene <code>API_SERVER_KEY</code> y variables de red.</p>
+    </div>
+
+    <div class="code-header">~/.hermes/config.yaml</div>
+    <pre><code>api_server:
+  enabled: true
+  port: 8642</code></pre>
+
+    <div class="code-header">~/.hermes/.env</div>
+    <pre><code>API_SERVER_KEY="tu-clave-secreta-aqui"   # Obligatoria. Bearer token para autenticar.
+API_SERVER_HOST="127.0.0.1"              # Bind. Por defecto loopback.
+API_SERVER_PORT="8642"                   # Puerto.
+API_SERVER_CORS_ORIGINS=""               # Opcional. Ej: "https://tu-dominio.es"
+API_SERVER_MODEL_NAME=""                 # Opcional. Sobrescribe nombre en /v1/models.</code></pre>
+
+    <div class="callout warning">
+      <div class="callout-title">⚠️ Reglas duras del servidor</div>
+      <ul>
+        <li>Se <strong>niega a arrancar</strong> si <code>API_SERVER_KEY</code> no está configurada.</li>
+        <li>Si el bind es accesible por red, rechaza claves placeholder (mínimo 8 caracteres).</li>
+        <li>Límite de body: <strong>10 MB</strong>.</li>
+        <li>Longitud máxima de headers de sesión: <strong>256 caracteres</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>📡 Endpoints disponibles</h2>
+
+    <h3>Health y metadatos</h3>
+    <table>
+      <tr><th>Método</th><th>Path</th><th>Descripción</th></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/health</code></td><td>Health check simple. Sin autenticación.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/health/detailed</code></td><td>Estado enriquecido del gateway. Sin auth.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/models</code></td><td>Modelo disponible.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/capabilities</code></td><td>Capacidades y endpoints en JSON.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/skills</code></td><td>Skills cargadas por el agente.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/toolsets</code></td><td>Toolsets habilitados y sus tools.</td></tr>
+    </table>
+
+    <h3>Chat Completions / Responses</h3>
+    <table>
+      <tr><th>Método</th><th>Path</th><th>Descripción</th></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/v1/chat/completions</code></td><td>Chat estilo OpenAI. Soporta streaming.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/v1/responses</code></td><td>Responses API de OpenAI (stateful).</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/responses/{id}</code></td><td>Recuperar respuesta almacenada.</td></tr>
+      <tr><td><span class="method delete">DELETE</span></td><td><code>/v1/responses/{id}</code></td><td>Borrar respuesta almacenada.</td></tr>
+    </table>
+
+    <h3>Sesiones nativas</h3>
+    <table>
+      <tr><th>Método</th><th>Path</th><th>Descripción</th></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/sessions</code></td><td>Listar sesiones persistidas.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/sessions</code></td><td>Crear sesión vacía.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/sessions/{id}</code></td><td>Leer una sesión.</td></tr>
+      <tr><td><span class="method patch">PATCH</span></td><td><code>/api/sessions/{id}</code></td><td>Actualizar título o end_reason.</td></tr>
+      <tr><td><span class="method delete">DELETE</span></td><td><code>/api/sessions/{id}</code></td><td>Borrar sesión.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/sessions/{id}/messages</code></td><td>Historial de mensajes.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/sessions/{id}/fork</code></td><td>Bifurcar sesión.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/sessions/{id}/chat</code></td><td>Chatear en sesión existente.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/sessions/{id}/chat/stream</code></td><td>Versión streaming.</td></tr>
+    </table>
+
+    <h3>Runs estructurados</h3>
+    <table>
+      <tr><th>Método</th><th>Path</th><th>Descripción</th></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/v1/runs</code></td><td>Iniciar run. Devuelve <code>run_id</code> (202).</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/runs/{id}</code></td><td>Estado actual del run.</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/v1/runs/{id}/events</code></td><td>Stream SSE de eventos.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/v1/runs/{id}/approval</code></td><td>Resolver aprobación pendiente.</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/v1/runs/{id}/stop</code></td><td>Interrumpir run en curso.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>🔐 Autenticación</h2>
+    <p>Todas las rutas excepto <code>/health</code> requieren este header:</p>
+
+    <div class="code-header">Header obligatorio</div>
+    <pre><code>Authorization: Bearer tu-clave-secreta-aqui</code></pre>
+
+    <p>El servidor compara el token con <code>API_SERVER_KEY</code> usando <code>hmac.compare_digest()</code> para evitar timing attacks. Si fallas, devuelve:</p>
+
+    <div class="code-header">Respuesta 401</div>
+    <pre><code>{
+  "error": {
+    "message": "Invalid API key",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key"
+  }
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>🪪 Headers especiales de Hermes</h2>
+    <table>
+      <tr><th>Header</th><th>Uso</th></tr>
+      <tr><td><code>Authorization</code></td><td>Bearer token obligatorio.</td></tr>
+      <tr><td><code>X-Hermes-Session-Id</code></td><td>Continuar sesión existente de <code>state.db</code>. Requiere API key.</td></tr>
+      <tr><td><code>X-Hermes-Session-Key</code></td><td>Identificador estable para memoria a largo plazo.</td></tr>
+      <tr><td><code>Idempotency-Key</code></td><td>Cachear respuestas no-streaming de <code>/v1/chat/completions</code>.</td></tr>
+      <tr><td><code>Origin</code></td><td>Para CORS; debe coincidir con <code>API_SERVER_CORS_ORIGINS</code>.</td></tr>
+    </table>
+
+    <div class="callout danger">
+      <div class="callout-title">🛡️ Seguridad de sesión</div>
+      <p><code>X-Hermes-Session-Id</code> solo se acepta si hay <code>API_SERVER_KEY</code>. Sin ella, cualquiera podría leer sesiones adivinando IDs.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔧 Ejemplos con curl</h2>
+
+    <h4>Health check</h4>
+    <div class="code-header">bash</div>
+    <pre><code>curl http://localhost:PUERTO/health</code></pre>
+
+    <h4>Listar modelos</h4>
+    <div class="code-header">bash</div>
+    <pre><code>curl -H "Authorization: Bearer tu-clave-secreta-aqui" \
+  http://localhost:PUERTO/v1/models</code></pre>
+
+    <h4>Chat completion simple</h4>
+    <div class="code-header">bash</div>
+    <pre><code>curl -X POST http://localhost:PUERTO/v1/chat/completions \
+  -H "Authorization: Bearer tu-clave-secreta-aqui" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "tu-modelo",
+    "messages": [
+      {"role": "system", "content": "Eres un asistente creativo."},
+      {"role": "user", "content": "Dame 3 ideas de nombres para un producto de automatización con IA."}
+    ]
+  }'</code></pre>
+
+    <h4>Streaming</h4>
+    <div class="code-header">bash</div>
+    <pre><code>curl -X POST http://localhost:PUERTO/v1/chat/completions \
+  -H "Authorization: Bearer tu-clave-secreta-aqui" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "tu-modelo",
+    "stream": true,
+    "messages": [
+      {"role": "user", "content": "Escribe un slogan para mi marca."}
+    ]
+  }'</code></pre>
+
+    <h4>Continuar una sesión existente</h4>
+    <div class="code-header">bash</div>
+    <pre><code>SESSION_ID="api_1234abcd"
+
+curl -X POST http://localhost:PUERTO/v1/chat/completions \
+  -H "Authorization: Bearer tu-clave-secreta-aqui" \
+  -H "X-Hermes-Session-Id: $SESSION_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "tu-modelo",
+    "messages": [
+      {"role": "user", "content": "Ahora dame una versión más corta."}
+    ]
+  }'</code></pre>
+
+    <h4>Crear sesión y chatear</h4>
+    <div class="code-header">bash</div>
+    <pre><code># Crear sesión
+SESSION=$(curl -X POST http://localhost:PUERTO/api/sessions \
+  -H "Authorization: Bearer tu-clave-secreta-aqui" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Brainstorm landing Junio", "system_prompt": "Eres experto en copy para desarrolladores."}' \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['session']['id'])")
+
+# Enviar mensaje dentro de la sesión
+curl -X POST "http://localhost:PUERTO/api/sessions/$SESSION/chat" \
+  -H "Authorization: Bearer tu-clave-secreta-aqui" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Propón 3 hero sections para una landing de IA."}'</code></pre>
+  </section>
+
+  <section>
+    <h2>🐍 Ejemplos con Python</h2>
+
+    <h3>Con requests</h3>
+    <div class="code-header">python</div>
+    <pre><code>import requests, json
+
+BASE = "http://localhost:PUERTO"
+API_KEY = "tu-clave-secreta-aqui"
+HEADERS = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json",
+}
+
+# Chat simple
+resp = requests.post(
+    f"{BASE}/v1/chat/completions",
+    headers=HEADERS,
+    json={
+        "model": "tu-modelo",
+        "messages": [
+            {"role": "user", "content": "Resume en 3 bullets por qué una PWA vende más que una web tradicional."}
+        ],
+    },
+)
+print(resp.json()["choices"][0]["message"]["content"])
+
+# Streaming
+with requests.post(
+    f"{BASE}/v1/chat/completions",
+    headers=HEADERS,
+    json={"model": "tu-modelo", "stream": True, "messages": [{"role": "user", "content": "Hola"}]},
+    stream=True,
+) as r:
+    for line in r.iter_lines():
+        if line and line.startswith(b"data: "):
+            payload = line[6:].decode()
+            if payload == "[DONE]":
+                break
+            chunk = json.loads(payload)
+            delta = chunk["choices"][0].get("delta", {}).get("content", "")
+            print(delta, end="", flush=True)</code></pre>
+
+    <h3>Con el SDK oficial de OpenAI</h3>
+    <div class="code-header">python</div>
+    <pre><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:PUERTO/v1",
+    api_key="tu-clave-secreta-aqui",
+    default_headers={
+        "X-Hermes-Session-Key": "tu-session-key:formulario:contacto",
+    },
+)
+
+response = client.chat.completions.create(
+    model="tu-modelo",
+    messages=[
+        {"role": "system", "content": "Eres un asistente creativo."},
+        {"role": "user", "content": "¿Qué servicios ofrece tu marca?"},
+    ],
+)
+print(response.choices[0].message.content)</code></pre>
+  </section>
+
+  <section>
+    <h2>🎯 Casos de uso</h2>
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>Chatbot embebido en la landing page</h4>
+        <p>Un widget en <code>tu-dominio.es</code> apunta a tu backend <code>/api/chat</code>, que reenvía a Hermes usando <code>X-Hermes-Session-Key</code> para que cada visitante conserve contexto.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>Clasificación automática de leads</h4>
+        <p>El formulario de contacto dispara un POST que pide al agente clasificar intención, urgencia y presupuesto. Respuesta estructurada para guardar en tu base de datos.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>Asistente de contenido</h4>
+        <p>Recibe un tema y devuelve titulares, esqueleto del post, hashtags y CTA para blog, LinkedIn o X.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>Webhook de GitHub / CI</h4>
+        <p>Recibe push/PR, llama a <code>/v1/runs</code> con el prompt "revisa este diff" y consume <code>/v1/runs/{id}/events</code> para mostrar progreso.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>Panel de salud</h4>
+        <p>Dashboards consultan <code>/health/detailed</code> para saber si el gateway default está vivo y cuántos agentes activos hay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔗 Integración con n8n, webhooks y landing pages</h2>
+
+    <h3>n8n</h3>
+    <p>En un nodo <strong>HTTP Request</strong>:</p>
+    <ul>
+      <li><strong>Method</strong>: POST</li>
+      <li><strong>URL</strong>: <code>http://localhost:PUERTO/v1/chat/completions</code></li>
+      <li><strong>Authentication</strong>: Header Auth → <code>Authorization: Bearer tu-clave-secreta-aqui</code></li>
+      <li><strong>Body</strong>: JSON con <code>model</code> y <code>messages</code>.</li>
+      <li><strong>Opcional</strong>: añade <code>X-Hermes-Session-Key</code> para continuidad.</li>
+    </ul>
+
+    <h3>Webhook → middleware propio</h3>
+    <div class="callout danger">
+      <div class="callout-title">🚫 Nunca expongas el API Server directamente</div>
+      <p>Usa siempre un proxy intermedio con HTTPS y autenticación adicional.</p>
+    </div>
+    <pre><code>Internet → HTTPS → nginx / Vercel / Cloudflare → tu middleware → localhost:PUERTO</code></pre>
+
+    <div class="code-header">middleware mínimo en Flask</div>
+    <pre><code>from flask import Flask, request, jsonify
+import requests
+
+app = Flask(__name__)
+HERMES_URL = "http://localhost:PUERTO/v1/chat/completions"
+API_KEY = "tu-clave-secreta-aqui"
+
+@app.route("/lead-webhook", methods=["POST"])
+def lead_webhook():
+    data = request.json
+    prompt = f"Lead: {data.get('name')} ({data.get('email')})\nMensaje: {data.get('message')}\nClasifica y responde."
+    r = requests.post(HERMES_URL, headers={
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json",
+    }, json={
+        "model": "tu-modelo",
+        "messages": [{"role": "user", "content": prompt}],
+    })
+    return jsonify(r.json())</code></pre>
+
+    <h3>Landing page con JavaScript</h3>
+    <div class="code-header">javascript</div>
+    <pre><code>async function askHermes(message) {
+  const res = await fetch("/api/chat", {  // tu proxy backend
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message }),
+  });
+  return await res.json();
+}</code></pre>
+    <p>El proxy backend añade el <code>Authorization</code> y reenvía a Hermes. La API key <strong>nunca llega al navegador</strong>.</p>
+  </section>
+
+  <section>
+    <h2>🛡️ Límites de seguridad</h2>
+
+    <h3>Lo que Hermes ya hace por defecto</h3>
+    <ul>
+      <li>Bind en <code>127.0.0.1</code> (loopback).</li>
+      <li><code>API_SERVER_KEY</code> obligatoria; sin ella no arranca.</li>
+      <li>Rechazo de claves placeholder en binds accesibles por red.</li>
+      <li>Comparación de tokens con <code>hmac.compare_digest()</code>.</li>
+      <li>Sanitización de headers de sesión.</li>
+      <li>Límite de body: 10 MB.</li>
+      <li>Logs saneados: nunca vuelca la API key.</li>
+      <li>Continuidad de sesión requiere autenticación.</li>
+    </ul>
+
+    <h3>Lo que DEBES hacer tú</h3>
+    <ol>
+      <li><strong>No expongas el puerto del API Server a Internet</strong>. Usa proxy reverso con HTTPS y auth extra.</li>
+      <li><strong>No compartas la API key con el frontend</strong>. Solo en servidor.</li>
+      <li><strong>Usa claves fuertes</strong>:
+        <div class="code-header">bash</div>
+        <pre><code>openssl rand -hex 32</code></pre>
+      </li>
+      <li><strong>Restringe CORS</strong> a dominios concretos:
+        <div class="code-header">bash</div>
+        <pre><code>API_SERVER_CORS_ORIGINS="https://tu-dominio.es,https://app.tu-dominio.es"</code></pre>
+      </li>
+      <li><strong>Añade rate limiting</strong> en el proxy o middleware para evitar facturas sorpresa.</li>
+      <li><strong>Monitorea <code>/health/detailed</code></strong> para alertas de uptime.</li>
+      <li><strong>No uses <code>nohup hermes gateway run</code></strong>. Solo systemd:
+        <div class="code-header">bash</div>
+        <pre><code>systemctl --user start hermes-gateway-default.service
+systemctl --user restart hermes-gateway-default.service
+systemctl --user stop hermes-gateway-default.service</code></pre>
+      </li>
+      <li><strong>Audita <code>/api/jobs</code></strong>: con la API key se pueden crear cron jobs.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>🩺 Diagnóstico rápido</h2>
+    <table>
+      <tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr>
+      <tr><td><code>Connection refused</code></td><td>Gateway parado.</td><td><code>systemctl --user start hermes-gateway-default.service</code></td></tr>
+      <tr><td><code>Invalid API key</code></td><td>Key mal copiada o .env no recargado.</td><td>Verificar <code>API_SERVER_KEY</code> y reiniciar.</td></tr>
+      <tr><td>No respeta <code>X-Hermes-Session-Id</code></td><td>Sin <code>API_SERVER_KEY</code>.</td><td>Configurar key y reiniciar.</td></tr>
+      <tr><td>CORS blocked</td><td>Origen no permitido.</td><td>Añadir dominio o usar proxy propio.</td></tr>
+      <tr><td>Respuesta vacía</td><td>Mensaje vacío o solo system.</td><td>Incluir al menos un mensaje <code>user</code> con contenido.</td></tr>
+      <tr><td>Tool call no ejecuta</td><td>Toolset no habilitado.</td><td>Revisar <code>platform_toolsets.api_server</code> en config.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>📚 Referencias</h2>
+    <ul>
+      <li>Documentación oficial de Hermes Agent: <a href="https://hermes-agent.nousresearch.com/docs">hermes-agent.nousresearch.com/docs</a></li>
+      <li>Código fuente: <code>/ruta/a/hermes-agent/gateway/platforms/api_server.py</code></li>
+      <li>Skill de Hermes: <code>skill_view(name='hermes-agent')</code></li>
+    </ul>
+  </section>
+
+  <footer>
+    Guía del API Server de Hermes Agent · Plantilla pública · Generada como referencia educativa
+  </footer>
+
+</div>
+
+</body>
+</html>
